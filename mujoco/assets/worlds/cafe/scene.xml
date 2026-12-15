@@ -14,12 +14,12 @@
 
   <asset>
     <texture name="tex_sky" type="skybox" builtin="gradient" rgb1="0.86 0.90 0.96" rgb2="0.22 0.28 0.38" width="2048" height="2048"/>
-    <texture name="tex_floor" type="2d" builtin="checker" rgb1="0.62 0.62 0.61" rgb2="0.54 0.54 0.55" width="2048" height="2048" mark="edge" markrgb="0.32 0.32 0.33"/>
+    <texture name="tex_floor" type="2d" file="assets/oak.png"/>
     <texture name="tex_wall" type="2d" builtin="flat" rgb1="0.965 0.965 0.96" width="1024" height="1024"/>
     <texture name="tex_metal_dark" type="2d" builtin="checker" rgb1="0.16 0.16 0.17" rgb2="0.145 0.145 0.155" width="1024" height="1024" mark="random" markrgb="0.12 0.12 0.13"/>
     
-    <material name="mat_floor" texture="tex_floor" texrepeat="18 18" reflectance="0.22" shininess="0.7" specular="0.35"/>
-    <material name="mat_wall" texture="tex_wall" reflectance="0.02" shininess="0.15" specular="0.03"/>
+    <material name="mat_floor" texture="tex_floor" texrepeat="0.78 0.78" reflectance="0.022" shininess="0.7" specular="0.13"/>
+    <material name="mat_wall" texture="tex_wall" rgba=".76 .74 .63 1" reflectance="0.02" shininess="0.15" specular="0.03"/>
     <material name="mat_frame" texture="tex_metal_dark" texrepeat="6 6" reflectance="0.18" shininess="0.85" specular="0.65"/>
     <material name="mat_glass" rgba="0.75 0.85 0.95 0.15" reflectance="0.9" shininess="0.9" specular="0.8"/>
     
@@ -35,14 +35,14 @@
     <texture name="tex_fabric_white" type="2d" builtin="flat" rgb1="0.95 0.95 0.95" width="4096" height="4096"/>
     <texture name="tex_plant_green" type="2d" builtin="checker" rgb1="0.1 0.5 0.1" rgb2="0.15 0.55 0.15" width="2048" height="2048"/>
 
-    <material name="mat_wood_light" texture="tex_wood_light" texrepeat="10 2" reflectance="0.12" shininess="0.25" specular="0.18"/>
-    <material name="mat_cushion_white" texture="tex_fabric_white" reflectance="0.05" shininess="0.1"/>
+    <material name="mat_wood_light" texture="tex_wood_light" rgba=".75 .67 .59 1" texrepeat="10 2" reflectance="0.12" shininess="0.25" specular="0.18"/>
+    <material name="mat_cushion_white" texture="tex_fabric_white" rgba=".25 .55 .50 1" reflectance="0.05" shininess="0.1"/>
     <material name="mat_plant_green" texture="tex_plant_green" reflectance="0.05" shininess="0.1"/>
     <material name="mat_flower_center" rgba="0.95 0.9 0.2 1" reflectance="0.1" shininess="0.2"/>
     <material name="mat_flower_petal" rgba="0.98 0.98 0.98 1" reflectance="0.1" shininess="0.2"/>
     <material name="mat_counter_top" rgba="0.92 0.92 0.93 1" reflectance="0.28" shininess="0.85" specular="0.65"/>
-    <material name="mat_chrome" rgba="0.9 0.9 0.95 1" reflectance="0.75" shininess="1.0" specular="1.0"/>
-    <material name="mat_leather_black" rgba="0.1 0.1 0.1 1" reflectance="0.08" shininess="0.55" specular="0.25"/>
+    <material name="mat_chrome" rgba=".63 .45 .26 1" reflectance="0.75" shininess="1.0" specular="1.0"/>
+    <material name="mat_leather_black" rgba=".16 .22 .22 1" reflectance="0.08" shininess="0.55" specular="0.25"/>
     <material name="mat_lamp_glass_clear" rgba="0.9 0.95 1.0 0.2" reflectance="0.9" shininess="1.0" specular="0.9"/>
     <material name="mat_lamp_filament" rgba="1.0 0.8 0.4 1" emission="6.0" reflectance="0.0"/>
     <material name="mat_lamp_cord" rgba="0.1 0.1 0.1 1" reflectance="0.05" shininess="0.1"/>
@@ -206,9 +206,16 @@
     <material name="cm_mat_display" rgba="0.12 0.60 1.0 1" emission="2.5" reflectance="0.02" shininess="0.9" specular="0.4"/>
     <material name="cm_mat_indicator" rgba="0.30 1.0 0.45 1" emission="1.2" reflectance="0.0"/>
     <material name="cm_mat_espresso" rgba="0.32 0.19 0.10 0.55" reflectance="0.0" shininess="0.0" specular="0.0"/>
+
+    <texture name="tex_kissa_sign" type="2d" file="assets/kissa.png"/>
+    <material name="mat_kissa_sign" texture="tex_kissa_sign" emission=".33" specular=".1"/>
+    <material name="mat_kissa_amber" rgba=".89 .43 .12 1" emission=".8"/>
   </asset>
 
   <default>
+    <default class="kissa_visual">
+      <geom group="2" contype="0" conaffinity="0" density="0"/>
+    </default>
     <default class="chair_leg">
         <geom type="cylinder" size="0.02 0.22" material="mat_chair_leg_wood"/>
     </default>
@@ -1583,7 +1590,7 @@
         <geom name="b_cord1" type="cylinder" pos="0 0 1.0" size="0.003 1.0" material="mat_lamp_cord"/>
         <geom name="b_shade_neck1" type="cylinder" pos="0 0 0.15" size="0.04 0.05" material="mat_frame"/>
         <geom name="b_shade_body1" type="ellipsoid" pos="0 0 0.05" size="0.25 0.25 0.1" material="mat_frame"/>
-        <geom name="b_bulb_glass1" type="sphere" pos="0 0 -0.05" size="0.08" material="mat_lamp_glass_clear"/>
+        <geom name="b_bulb_glass1" type="sphere" pos="0 0 -0.05" size="0.08" material="mat_kissa_amber"/>
         <geom name="b_filament1" type="capsule" pos="0 0 -0.05" size="0.01 0.03" material="mat_lamp_filament"/>
         <light name="b_light1" pos="0 0 -0.05" dir="0 0 -1" diffuse="1.0 0.9 0.7" attenuation="0.8 0 0.1" castshadow="true"/>
     </body>
@@ -1591,7 +1598,7 @@
         <geom name="b_cord2" type="cylinder" pos="0 0 1.0" size="0.003 1.0" material="mat_lamp_cord"/>
         <geom name="b_shade_neck2" type="cylinder" pos="0 0 0.15" size="0.04 0.05" material="mat_frame"/>
         <geom name="b_shade_body2" type="ellipsoid" pos="0 0 0.05" size="0.25 0.25 0.1" material="mat_frame"/>
-        <geom name="b_bulb_glass2" type="sphere" pos="0 0 -0.05" size="0.08" material="mat_lamp_glass_clear"/>
+        <geom name="b_bulb_glass2" type="sphere" pos="0 0 -0.05" size="0.08" material="mat_kissa_amber"/>
         <geom name="b_filament2" type="capsule" pos="0 0 -0.05" size="0.01 0.03" material="mat_lamp_filament"/>
         <light name="b_light2" pos="0 0 -0.05" dir="0 0 -1" diffuse="1.0 0.9 0.7" attenuation="0.8 0 0.1" castshadow="true"/>
     </body>
@@ -1599,7 +1606,7 @@
         <geom name="b_cord3" type="cylinder" pos="0 0 1.0" size="0.003 1.0" material="mat_lamp_cord"/>
         <geom name="b_shade_neck3" type="cylinder" pos="0 0 0.15" size="0.04 0.05" material="mat_frame"/>
         <geom name="b_shade_body3" type="ellipsoid" pos="0 0 0.05" size="0.25 0.25 0.1" material="mat_frame"/>
-        <geom name="b_bulb_glass3" type="sphere" pos="0 0 -0.05" size="0.08" material="mat_lamp_glass_clear"/>
+        <geom name="b_bulb_glass3" type="sphere" pos="0 0 -0.05" size="0.08" material="mat_kissa_amber"/>
         <geom name="b_filament3" type="capsule" pos="0 0 -0.05" size="0.01 0.03" material="mat_lamp_filament"/>
         <light name="b_light3" pos="0 0 -0.05" dir="0 0 -1" diffuse="1.0 0.9 0.7" attenuation="0.8 0 0.1" castshadow="true"/>
     </body>
@@ -1607,7 +1614,7 @@
         <geom name="b_cord4" type="cylinder" pos="0 0 1.0" size="0.003 1.0" material="mat_lamp_cord"/>
         <geom name="b_shade_neck4" type="cylinder" pos="0 0 0.15" size="0.04 0.05" material="mat_frame"/>
         <geom name="b_shade_body4" type="ellipsoid" pos="0 0 0.05" size="0.25 0.25 0.1" material="mat_frame"/>
-        <geom name="b_bulb_glass4" type="sphere" pos="0 0 -0.05" size="0.08" material="mat_lamp_glass_clear"/>
+        <geom name="b_bulb_glass4" type="sphere" pos="0 0 -0.05" size="0.08" material="mat_kissa_amber"/>
         <geom name="b_filament4" type="capsule" pos="0 0 -0.05" size="0.01 0.03" material="mat_lamp_filament"/>
         <light name="b_light4" pos="0 0 -0.05" dir="0 0 -1" diffuse="1.0 0.9 0.7" attenuation="0.8 0 0.1" castshadow="true"/>
     </body>
@@ -1684,7 +1691,6 @@
       <!-- Planter Box (Behind Left Sofa) -->
       <body name="planter_box" pos="-1.5 0 0">
          <geom name="pb_box" type="box" pos="0 0 0.2" size="0.15 0.75 0.2" material="mat_wood_light"/>
-         <!-- Plants removed -->
          <geom name="pb_soil" type="box" pos="0 0 0.38" size="0.12 0.72 0.02" rgba="0.3 0.2 0.1 1"/>
       </body>
 
@@ -1745,7 +1751,6 @@
       <!-- Planter Box (Behind Left Sofa) -->
       <body name="planter_box_2" pos="-1.5 0 0">
          <geom name="pb_box_2" type="box" pos="0 0 0.2" size="0.15 0.75 0.2" material="mat_wood_light"/>
-         <!-- Plants removed -->
          <geom name="pb_soil_2" type="box" pos="0 0 0.38" size="0.12 0.72 0.02" rgba="0.3 0.2 0.1 1"/>
       </body>
 
@@ -1772,6 +1777,47 @@
         <geom name="sr_back_2" type="box" pos="-0.25 0 0.55" size="0.05 0.7 0.2" material="mat_cushion_white"/>
       </body>
 
+    </body>
+    <!-- Kissa: static decoration only. Keep the existing shelves and robot workspaces clear. -->
+    <body name="kissa_decor" childclass="kissa_visual">
+      <!-- The textured XY face looks out from the front edge of the upper shelf. -->
+      <geom type="box" pos="0 5.888 1.76" size="2.47 .01 .82" rgba=".20 .37 .34 1"/>
+      <geom type="box" pos="-1.21 5.67 2.03" size="1.185 .028 .407" rgba=".50 .29 .13 1"/>
+      <geom name="kissa_sign" type="box" pos="-1.21 5.632 2.03" size="1.14 .38 .011" euler="90 0 0" material="mat_kissa_sign"/>
+
+      <!-- Coffee tins on the two existing shelves. -->
+      <frame pos=".32 5.8 1.62">
+        <replicate count="3" offset=".57 0 0">
+          <geom type="cylinder" pos="0 0 .115" size=".075 .115" rgba=".82 .67 .46 1"/>
+          <geom type="cylinder" pos=".19 0 .115" size=".075 .115" rgba=".13 .35 .30 1"/>
+          <geom type="cylinder" pos=".38 0 .115" size=".075 .115" rgba=".72 .31 .14 1"/>
+          <geom type="cylinder" pos="0 0 .615" size=".075 .115" rgba=".72 .31 .14 1"/>
+          <geom type="cylinder" pos=".19 0 .615" size=".075 .115" rgba=".82 .67 .46 1"/>
+          <geom type="cylinder" pos=".38 0 .615" size=".075 .115" rgba=".13 .35 .30 1"/>
+        </replicate>
+        <replicate count="9" offset=".19 0 0">
+          <geom type="cylinder" pos="0 0 .24" size=".078 .01" rgba=".38 .23 .13 1"/>
+          <geom type="cylinder" pos="0 0 .74" size=".078 .01" rgba=".38 .23 .13 1"/>
+        </replicate>
+      </frame>
+
+      <!-- Timber slats and recessed strip below the counter. -->
+      <replicate count="47" offset=".09 0 0">
+        <geom type="box" pos="-1.67 3.492 .52" size=".031 .008 .52" rgba=".56 .33 .17 1"/>
+      </replicate>
+      <geom type="box" pos=".4 3.47 1.03" size="2.1 .014 .01" material="mat_kissa_amber"/>
+
+      <!-- Foliage in the two existing planter boxes, away from the aisle. -->
+      <frame pos="1 -2.53 .40">
+        <replicate count="2" offset="0 3.5 0">
+          <replicate count="4" offset="0 .35 0">
+            <replicate count="5" euler="0 0 72">
+              <geom type="ellipsoid" size=".045 .018" fromto="0 0 -.025 .118 0 .34" rgba=".13 .38 .22 1"/>
+              <geom type="ellipsoid" size=".04 .016" fromto="0 0 -.025 .056 .04 .49" rgba=".27 .47 .19 1"/>
+            </replicate>
+          </replicate>
+        </replicate>
+      </frame>
     </body>
   </worldbody>
 
